@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plastic Uses Finder</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        label { display: block; margin-top: 10px; }
+        input, select, button { padding: 5px; margin-top: 5px; }
+        .result { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>Plastic Uses Finder</h2>
+
+<!-- Input fields -->
+<label for="name">Enter Your Name:</label>
+<input type="text" id="name" placeholder="Your name">
+
+<label for="location">Enter Your Location:</label>
+<input type="text" id="location" placeholder="Your location">
+
+<label for="plasticType">Select Type of Plastic:</label>
+<select id="plasticType">
+    <option value="">--Select--</option>
+    <option value="PET">PET (Polyethylene Terephthalate)</option>
+    <option value="HDPE">HDPE (High-Density Polyethylene)</option>
+    <option value="PVC">PVC (Polyvinyl Chloride)</option>
+    <option value="LDPE">LDPE (Low-Density Polyethylene)</option>
+    <option value="PP">PP (Polypropylene)</option>
+    <option value="PS">PS (Polystyrene)</option>
+</select>
+
+<br><br>
+<button onclick="showUses()">Show Uses</button>
+
+<!-- Output -->
+<div class="result" id="output"></div>
+
+<script>
+// Mapping of plastic types to their uses
+const plasticUses = {
+    PET: "Used for water bottles, soft drink bottles, and food packaging.PET plastic is used to make bottles, food containers, and packaging due to its clarity and strength. "
+
+,
+    HDPE: "Used for milk jugs, detergent bottles, and piping.",
+    PVC: "Used for plumbing pipes, window frames, and cable insulation.",
+    LDPE: "Used for plastic bags, squeeze bottles, and food wraps.",
+    PP: "Used for bottle caps, food containers, and automotive parts.",
+    PS: "Used for disposable cups, plates, and packaging foam."
+};
+
+// Function to display uses
+function showUses() {
+    const name = document.getElementById("name").value.trim();
+    const location = document.getElementById("location").value.trim();
+    const type = document.getElementById("plasticType").value;
+
+    // Input validation
+    if (!name || !location || !type) {
+        document.getElementById("output").innerHTML = "⚠ Please fill all fields.";
+        document.getElementById("output").style.color = "red";
+        return;
+    }
+
+    // Display result
+    const uses = plasticUses[type];
+    document.getElementById("output").style.color = "black";
+    document.getElementById("output").innerHTML = 
+        `Hello <b>${name}</b> from <b>${location}</b>!<br>
+        The plastic type <b>${type}</b> is commonly used for: ${uses}`;
+}
+ 
+</script>
+
+</body>
+</html>
+How It Works

@@ -1,0 +1,100 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plastic Uses Finder</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    h2 { color: #2c3e50; }
+    label { display: block; margin-top: 10px; }
+    input, select, button {
+      padding: 8px;
+      margin-top: 5px;
+      width: 300px;
+      max-width: 100%;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      padding: 10px;
+      background: #e8f6f3;
+      border-left: 5px solid #16a085;
+      width: fit-content;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Plastic Uses Finder</h2>
+
+  <!-- Input fields -->
+  <label for="name">Enter Your Name:</label>
+  <input type="text" id="name" placeholder="Your name">
+
+  <label for="location">Enter Your Location:</label>
+  <input type="text" id="location" placeholder="Your location">
+
+  <label for="plasticType">Select Type of Plastic:</label>
+  <select id="plasticType">
+    <option value="">--Select--</option>
+    <option value="PET">PET (Polyethylene Terephthalate)</option>
+    <option value="HDPE">HDPE (High-Density Polyethylene)</option>
+    <option value="PVC">PVC (Polyvinyl Chloride)</option>
+    <option value="LDPE">LDPE (Low-Density Polyethylene)</option>
+    <option value="PP">PP (Polypropylene)</option>
+    <option value="PS">PS (Polystyrene)</option>
+  </select>
+
+  <button onclick="showUses()">Show Uses</button>
+
+  <!-- Output -->
+  <div class="result" id="output"></div>
+
+  <script>
+    // Mapping of plastic types to their uses
+    const plasticUses = {
+      PET: "Used for bottles, food containers, and polyester fibers in clothing and carpets.",
+      HDPE: "Used for milk jugs, detergent bottles, water pipes, and outdoor furniture.",
+      PVC: "Used for plumbing pipes, window frames, cable insulation, and medical tubing.",
+      LDPE: "Used for plastic bags, squeeze bottles, food wraps, and flexible lids.",
+      PP: "Used for bottle caps, food containers, automotive parts, and textiles.",
+      PS: "Used for disposable cups, plates, insulation foam, and packaging materials."
+    };
+
+    // Function to display uses
+    function showUses() {
+      const name = document.getElementById("name").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const type = document.getElementById("plasticType").value;
+
+      const output = document.getElementById("output");
+
+      if (!name || !location || !type) {
+        output.innerHTML = "⚠ Please fill all fields.";
+        output.style.color = "red";
+        output.style.background = "none";
+        output.style.borderLeft = "none";
+        return;
+      }
+
+      const uses = plasticUses[type];
+      output.style.color = "black";
+      output.style.background = "#e8f6f3";
+      output.style.borderLeft = "5px solid #16a085";
+      output.innerHTML = `Hello <b>${name}</b> from <b>${location}</b>!<br>
+        The plastic type <b>${type}</b> is commonly used for: ${uses}`;
+    }
+  </script>
+
+</body>
+</html>
