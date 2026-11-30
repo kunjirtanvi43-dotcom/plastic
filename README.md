@@ -1,4 +1,4 @@
-# plastic #  Plastic Waste Management
+ #  Plastic Waste Management
 
 A project focused on promoting responsible plastic waste disposal, recycling, and environmental awareness.
 
